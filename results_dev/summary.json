@@ -1,0 +1,34 @@
+{
+ "A": {
+  "n": 18,
+  "correct": 6,
+  "false_positives": 2,
+  "false_blocks": 0,
+  "no_verdict": 7,
+  "tokens_in": 1243,
+  "tokens_out": 3960,
+  "latency_s_total": 287.4
+ },
+ "B": {
+  "n": 18,
+  "correct": 7,
+  "false_positives": 0,
+  "false_blocks": 1,
+  "no_verdict": 6,
+  "tokens_in": 9181,
+  "tokens_out": 3912,
+  "latency_s_total": 281.8
+ },
+ "C": {
+  "n": 18,
+  "correct": 10,
+  "false_positives": 0,
+  "false_blocks": 1,
+  "no_verdict": 4,
+  "tokens_in": 14435,
+  "tokens_out": 5377,
+  "latency_s_total": 387.5
+ },
+ "model": "Qwen/Qwen3-4B",
+ "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+}
