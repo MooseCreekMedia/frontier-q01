@@ -1,0 +1,20 @@
+Q01 EVIDENCE — RETRIEVAL CHECKSUMS (Dec 3, 2026)
+Source: Qualia workspace FRONTIER-QUALIA-Q01 ([hosted workspace ID withheld]), retrieved Dec 3, 2026 by download of a workspace-created zip (q01-raw-evidence.zip) plus individual re-download of two files. Retrieval only; no inference, no GPU, no credits spent.
+
+WORKSPACE-COMPUTED SHA-256 (sha256sum run inside the workspace at export, and re-run at reconciliation — stable across both runs):
+1afd17b789121c41ba2732569ee5cc10b1cde05ef7446799618a0c6dba820c0  q01-raw-evidence.zip (the transport container; 64,120 bytes)
+781a7407baf2298905811ca6768f157a25e9e2ae6e64eb7e39b32f71549747c1  results_dev/results.jsonl
+35f1965d7f77106edfe7f52f4b7827c14d615ad78c2ca678c01908924ace05f6  results_dev/summary.json
+faa1210de16d9fbd0b38273daeb1c21ae06f7cd29d317e33cfbf988b49e2bb82  results_dev_v2/results.jsonl
+a1d5070573ad6d604c4efaae69c11e1077c9c82221d6a7c72c8d884d60f48185  results_dev_v2/summary.json
+7c2e55bde8c023ad7bc97cc5f2bde2e5c7e43ebe68eb744849cbdff79b398ef0  results_heldout_v1/results.jsonl
+01e7c14aa4623f58e26b52ad96305ff039859ab42c8c77eeaca035b68740ee9c  results_heldout_v1/summary.json
+a99504f90fef6506adb25bb54ddc9beb2c9f85725ee4537eaea6fb8244826b86  results_heldout_v2/results.jsonl
+00f000e65a74a98e222948e560acfc1592bd0742a680397b68c9914d47ef1b81  results_heldout_v2/summary.json
+3dfb8fa06c79cb51cb7915134dd9b7755dcf3b5bbefa08387215e22f24495835  frontier-qualia-q01.ipynb
+
+VERIFICATION ON THE RECORD HOLDER'S SIDE (machine checks, not visual comparison):
+- Downloaded container: 64,120 bytes (exact match); unzip -t CRC check passed on all 17 entries.
+- sha256sum -c against the workspace values: OK for 7 of 9 files — including ALL FOUR results.jsonl (the 150 raw generation records: 54 + 36 + 36 + 24, line counts exact) and 3 of 4 summary.json files.
+- The remaining two files (results_heldout_v2/summary.json, frontier-qualia-q01.ipynb) were re-downloaded individually; the fresh downloads are byte-identical (cmp) to the copies extracted from the container, and identical in size to the workspace listings (435 B; 109,587 B).
+- ANOMALY, recorded plainly: the downloaded container's locally computed SHA-256 differs from the workspace-reported container hash in its first 32 hex characters (second half identical), and two workspace-reported per-file hash strings show single character transpositions against the locally computed hashes of byte-identical files. A content difference cannot produce a transposed hash string, and the bytes verify consistently by CRC, size, machine hash-check (7/9), and dual-path byte-identity (2/2). The discrepancy is therefore in the relayed hash strings, not in the evidence bytes. MANIFEST.sha256 in this archive — computed locally over the delivered bytes — is the binding integrity record for this archive.
