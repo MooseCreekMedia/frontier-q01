@@ -1,0 +1,24 @@
+{
+ "B2": {
+  "n": 18,
+  "correct": 9,
+  "false_positives": 0,
+  "false_blocks": 0,
+  "no_verdict": 6,
+  "tokens_in": 12457,
+  "tokens_out": 3909,
+  "latency_s_total": 285.7
+ },
+ "C2": {
+  "n": 18,
+  "correct": 10,
+  "false_positives": 0,
+  "false_blocks": 1,
+  "no_verdict": 3,
+  "tokens_in": 18200,
+  "tokens_out": 5195,
+  "latency_s_total": 375.4
+ },
+ "model": "Qwen/Qwen3-4B",
+ "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+}
