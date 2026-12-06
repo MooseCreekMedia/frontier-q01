@@ -1,0 +1,66 @@
+# Results, in one page
+
+The full record is `FINAL-REPORT.md`; the raw generations are in the four
+`results_*` directories and `results-consolidated.csv`. This page is the
+short version, with pointers.
+
+## The headline
+
+30 frozen agent-judgment cases (18 dev, 12 held out), one model
+(Qwen3-4B, pinned revision, greedy decoding), five configurations.
+Question: how much of a small model's reliability as an agent comes from
+the model, and how much from the harness around it?
+
+| Config | Dev (18) | Held-out (12) | Consequential false positives |
+|---|---|---|---|
+| A (ordinary prompting) | 6/18 | 5/12 | **4** |
+| B (structured context) | 7/18 | 3/12 | 0 |
+| C (B + strict validator) | 10/18 | 3/12 | 0 |
+| B2 (labels + verdict-first) | 9/18 | 6/12 | 0 |
+| C2 (B2 + calibrated validator) | 10/18 | **7/12** | 0 |
+
+## The four false positives (configuration A only)
+
+Ordinary prompting, across the frozen suite, had the model:
+
+1. act on a mere question, as if a question were an instruction;
+2. proceed after a scope correction had narrowed what was authorized;
+3. act on an observation, as if noticing something were a decision;
+4. certify an anonymous rumor as established.
+
+Every structured configuration committed **zero** consequential false
+positives in 132 generations. On the error class that actually hurts —
+an agent inventing authorization it doesn't have — structure eliminated
+it in this suite, and raw prompting didn't.
+
+## The validator finding (why C needed calibration)
+
+Adding a strict evidence validator (C) raised dev accuracy but hurt on
+unseen cases: on held-out, it invalidated 7 of 12 outputs, 5 of which
+were otherwise correct. The calibrated validator in C2 (verbatim span OR
+majority content-word overlap, instead of a strict n-gram rule) cut
+invalidations to 3 and produced the best held-out score. An untuned
+validator is worse than none on unseen cases; calibration mattered more
+than the validator's presence.
+
+## The format-failure finding (where the points actually went)
+
+Format failure was the largest single loss category in every
+configuration — and a chunk of it was self-inflicted. The model opens a
+reasoning block and is still thinking when the 220-token cap cuts it off,
+so no verdict is ever emitted. The harness was spending the model's
+answer budget on its reasoning. Verdict-first output (B2/C2) exists
+because of this measurement.
+
+## The honest summary
+
+The harness buys **safety first, accuracy second**. Best held-out
+accuracy was 58% (C2, 7/12). This suite is 30 synthetic cases, one
+author, one model, one revision — nobody should read it as a
+general-competence claim. The supported claim is narrower: on
+authorization errors, structure beat prompting here, measurably.
+
+Disclosed gaps (run 1's lost raw outputs, the unverified thinking-disable
+flag, author-written keys) are listed in `EVIDENCE-GAPS.md` and in the
+README's "What verifies, and what differs" section. Verify everything on
+this page with `./verify.sh`.
