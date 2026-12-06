@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use the case sets, results, or findings from this study, please cite it as below."
+title: "frontier-q01: Does the harness around a small open model matter more than the model?"
+abstract: "A controlled study of agent harness design for a small open-weight model (Qwen3-4B): 30 frozen agent-judgment cases, five prompting/validation configurations, 150 raw generations, and full checksums. Ordinary prompting committed 4 consequential false positives across the frozen suite; every structured configuration committed zero in 132 generations."
+authors:
+  - family-names: Ellis
+    given-names: Jeffery
+    affiliation: "Moose Creek Media"
+version: 0.1.0
+date-released: 2026-12-04
+license: MIT
+url: "https://github.com/MooseCreekMedia/frontier-q01"
+keywords:
+  - llm-evaluation
+  - agent-harness
+  - ai-agents
+  - qwen
+  - reproducibility
