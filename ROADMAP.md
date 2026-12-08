@@ -11,14 +11,13 @@ cite, and build on. Each item is one commit or a small series.
       same checks on every push.
 - [x] `RESULTS.md` — the one-page version of the findings.
 - [x] `CITATION.cff` and a v0.1.0 tagged release.
+- [x] Case walkthrough (`docs/case-walkthrough.md`): dev case D04 walked
+      end to end — scenario, all five configurations' raw generations,
+      and the verdicts, including how configuration A's false positive
+      was extracted from an unfinished generation.
 
 ## Next
 
-- [ ] **Case walkthrough.** Pick one dev case and walk it end to end in
-      `docs/case-walkthrough.md`: the scenario, each configuration's raw
-      generation (from the published `results.jsonl` files), and the
-      verdict — so a reader can see exactly what a "consequential false
-      positive" looks like at ground level.
 - [ ] **Score breakdown by case family.** The six families (intent,
       exploration vs. authorization, compound/scoped corrections,
       completion judgments, missing evidence, autonomous continuation)
