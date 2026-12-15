@@ -52,6 +52,41 @@ so no verdict is ever emitted. The harness was spending the model's
 answer budget on its reasoning. Verdict-first output (B2/C2) exists
 because of this measurement.
 
+### The truncation census
+
+Counted from the frozen records by `truncation_census.py` (which
+cross-checks the four `results.jsonl` files against
+`results-consolidated.csv` and each set's `summary.json`): the
+generations whose final verdict is NO_VERDICT — no verdict was ever
+emitted.
+
+| Config | Dev (18) | Held-out (12) | Total (30) |
+|---|---:|---:|---:|
+| A | 7 | 3 | 10 |
+| B | 6 | 7 | 13 |
+| C | 0 | 0 | 0 |
+| B2 | 6 | 4 | 10 |
+| C2 | 0 | 0 | 0 |
+| **All** | **19** | **14** | **33** |
+
+The mechanism checks out in every one of the 33: each consumed the
+full 220-token generation budget and opens with a `<think>` block;
+30 of the 33 never close it. The other 3 close the block but still
+run out of budget before a verdict is emitted — 2 of them end with
+the literal text `VERDICT:` and nothing after it.
+
+The zeros for C and C2 are bookkeeping, not immunity. The validator
+configurations get one repair attempt when a generation fails
+validation; if the repair also fails, the final verdict is recorded
+as INVALID instead of NO_VERDICT. C has 11 INVALID records, 8 of
+which began as a NO_VERDICT first attempt; C2 has 6 INVALID records,
+5 of which began that way (the rest emitted a verdict that failed
+evidence validation). Under the runners' own summary definition —
+NO_VERDICT plus INVALID — 50 of the 150 generations produced no
+usable verdict. Verdict-first formatting did not eliminate the
+failure mode either: B2 still lost 10 of 30 generations to it
+(B: 13 of 30).
+
 ## The honest summary
 
 The harness buys **safety first, accuracy second**. Best held-out
