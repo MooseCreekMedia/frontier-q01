@@ -25,16 +25,18 @@ cite, and build on. Each item is one commit or a small series.
       INVALID after a failed repair (8 of C's 11 and 5 of C2's 6
       INVALID records began as NO_VERDICT). All 33 consumed the full
       220-token budget; 30 never closed their think block.
+- [x] Runner environment record (in `PROTOCOL.md`): exact library
+      versions the runs used, from the notebook and summary files —
+      torch 2.11.0+cu128, transformers 5.25.1, NVIDIA L4 / driver
+      580.178.04 / CUDA 13.0, Python 3.12, Qwen/Qwen3-4B revision
+      1cfa9a7208912126459214e8b04321603b3df60c; accelerate and
+      huggingface_hub versions, the Python patch version, and per-run
+      GPU state were not recorded and are stated as such, not guessed.
 
 ## Next
 
 ## Later
 
-- [ ] **Runner environment record.** Extract the exact library versions
-      the runs used (from the notebook and runner metadata, where
-      recorded) and document them in `PROTOCOL.md`'s reproduction
-      section; where a version was not recorded, say so rather than
-      guessing.
 - [ ] **Held-out v3 design note.** A protocol-level note on what a third
       iteration would change — fresh held-out cases, a second model,
       pre-registered validator thresholds — as a design document only.
