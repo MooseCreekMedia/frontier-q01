@@ -25,3 +25,43 @@ Mission (Morrow): can structured context, explicit intent and deterministic veri
 
 ## Boundaries (Morrow, binding)
 Synthetic material only. Max cumulative 50 promo credits (Stage 0 ≤2, Stage 1 ≤18 more, Stage 2 ≤30 more); protect the 4 monthly credits; zero cash; no upgrades; raw outputs preserved verbatim; model assertions are data, never verified authority.
+
+## Runner environment (recorded Dec 3, 2026 — reproduction record, not a protocol change)
+
+Everything below is what the runs actually recorded, taken from the
+notebook (`frontier-qualia-q01.ipynb`), the four `summary.json` files, and
+the stage reports. Where a version was not recorded, that is stated
+instead of guessed.
+
+| Item | Recorded value | Source |
+| ---- | -------------- | ------ |
+| Platform | Qualia (Quadrillion), Free account | FINAL-REPORT.md |
+| Machine | NVIDIA L4 1×, 8 CPU · 32 GB, Reserved, 0.94 credits/hr | STAGE0-REPORT.md |
+| GPU | NVIDIA L4, 23034 MiB | notebook cell 0 (`!nvidia-smi`, Dec 3 05:49:14 2026) |
+| GPU driver / CUDA | Driver 580.178.04, CUDA 13.0 | notebook cell 0 |
+| Python | 3.12 (venv `/opt/userenv/.venv/lib/python3.12`; kernelspec "Python 3 (ipykernel)") | notebook metadata + cell 1 path |
+| torch | 2.11.0+cu128, CUDA available, device cuda:0 | notebook cell 1 |
+| transformers | 5.25.1 | notebook cell 4 |
+| Model | Qwen/Qwen3-4B, revision `1cfa9a7208912126459214e8b04321603b3df60c`, dtype torch.bfloat16 | notebook run cells; all four `summary.json` |
+| Decoding | greedy (do_sample=False), max_new_tokens=220 | `run_eval.py`, `run_eval_v2.py` |
+| Stage 0 smoke model | Qwen/Qwen3-0.6B, revision `c1899de289a04d12100db370d81485cdf75e47ca` (load + generate proof only, not a scored run) | notebook cell 2; STAGE0-REPORT.md |
+
+### Not recorded — do not assume
+
+- **accelerate version:** imported in notebook cell 4 but its `__version__`
+  was never printed.
+- **huggingface_hub version:** never printed.
+- **Other dependencies (numpy, etc.):** no `pip freeze` or requirements
+  file was captured.
+- **Python patch version:** only major.minor 3.12 is evidenced (venv
+  path); the notebook's `language_info` version is "unknown".
+- **Per-run GPU state for Stage 1 and Stage 2:** no per-run `nvidia-smi`
+  was captured; only the machine class above was recorded
+  (see EVIDENCE-GAPS.md).
+- **Install pinning:** the Stage 0 install was unpinned —
+  `pip install -q transformers accelerate huggingface_hub` (notebook
+  cell 3) — so transformers 5.25.1 is what resolved on Dec 3, 2026; a
+  fresh install today may resolve differently. Reproducing the runs
+  exactly means pinning transformers to 5.25.1 and torch to
+  2.11.0+cu128, and verifying the model revision above.
+
