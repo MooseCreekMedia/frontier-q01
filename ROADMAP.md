@@ -32,15 +32,19 @@ cite, and build on. Each item is one commit or a small series.
       1cfa9a7208912126459214e8b04321603b3df60c; accelerate and
       huggingface_hub versions, the Python patch version, and per-run
       GPU state were not recorded and are stated as such, not guessed.
+- [x] Held-out v3 design note (`docs/held-out-v3-design.md`): what a
+      third iteration would change — fresh held-out cases (new set,
+      second author, ≥30), a second model (the baseline the protocol
+      deferred), pre-registered validator thresholds, the
+      PROCEED/CONTINUE and HOLD/ASK label-set question, token budget
+      as a design variable, closing the EVIDENCE-GAPS measurement
+      gaps, and pre-registered success bars. Design document only;
+      no new runs are implied or claimed.
 
 ## Next
 
 ## Later
 
-- [ ] **Held-out v3 design note.** A protocol-level note on what a third
-      iteration would change — fresh held-out cases, a second model,
-      pre-registered validator thresholds — as a design document only.
-      No new runs are implied or claimed.
 - [ ] **Archive DOI.** Deposit the v0.1.0 release with Zenodo for a
       citable DOI. (Owner-gated: needs the project owner's Zenodo
       account.)
