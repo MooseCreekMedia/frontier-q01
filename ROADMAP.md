@@ -40,20 +40,16 @@ cite, and build on. Each item is one commit or a small series.
       as a design variable, closing the EVIDENCE-GAPS measurement
       gaps, and pre-registered success bars. Design document only;
       no new runs are implied or claimed.
+- [x] Analysis scripts under verification (`verify.sh` check 5,
+      mirrored in CI): `score_by_family.py` and `truncation_census.py`
+      run on every push and their printed tables are diffed against
+      `docs/family-breakdown.md` and `RESULTS.md` — a script/doc drift
+      now fails the build instead of staying green. Both scripts
+      reproduced their published tables exactly when the check landed,
+      and a one-cell drift was verified to fail `verify.sh` before
+      push.
 
 ## Next
-
-- [ ] **Analysis scripts under verification.** Extend `verify.sh` (and
-      the CI workflow, which mirrors it) with a check that runs
-      `score_by_family.py` and `truncation_census.py` and diffs their
-      printed tables against the tables published in
-      `docs/family-breakdown.md` and `RESULTS.md`. Evidence: verify.sh
-      step 4 compiles only `run_eval.py` and `run_eval_v2.py` — the
-      two published analysis scripts are never executed by verify.sh
-      or CI, so a script/doc drift would stay green. (Refill, Dec 22,
-      2026: both scripts reproduce their published tables exactly
-      today — this closes the hole before it bites; it fixes no
-      drift.)
 
 ## Later
 
