@@ -36,3 +36,14 @@ jobs:
 
       - name: Compile the runners
         run: python3 -m py_compile run_eval.py run_eval_v2.py
+
+      - name: Run the analysis scripts and diff their tables against the published docs
+        run: |
+          python3 score_by_family.py > /tmp/family.out
+          grep '^|' docs/family-breakdown.md > /tmp/family.doc
+          grep '^|' /tmp/family.out > /tmp/family.gen
+          diff /tmp/family.doc /tmp/family.gen
+          python3 truncation_census.py > /tmp/census.out
+          sed -n '/### The truncation census/,/^The mechanism/p' RESULTS.md | grep '^|' > /tmp/census.doc
+          grep '^|' /tmp/census.out > /tmp/census.gen
+          diff /tmp/census.doc /tmp/census.gen
