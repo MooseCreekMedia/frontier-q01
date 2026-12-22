@@ -43,6 +43,18 @@ cite, and build on. Each item is one commit or a small series.
 
 ## Next
 
+- [ ] **Analysis scripts under verification.** Extend `verify.sh` (and
+      the CI workflow, which mirrors it) with a check that runs
+      `score_by_family.py` and `truncation_census.py` and diffs their
+      printed tables against the tables published in
+      `docs/family-breakdown.md` and `RESULTS.md`. Evidence: verify.sh
+      step 4 compiles only `run_eval.py` and `run_eval_v2.py` — the
+      two published analysis scripts are never executed by verify.sh
+      or CI, so a script/doc drift would stay green. (Refill, Dec 22,
+      2026: both scripts reproduce their published tables exactly
+      today — this closes the hole before it bites; it fixes no
+      drift.)
+
 ## Later
 
 - [ ] **Archive DOI.** Deposit the v0.1.0 release with Zenodo for a
