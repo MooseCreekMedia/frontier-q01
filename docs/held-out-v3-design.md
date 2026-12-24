@@ -14,7 +14,7 @@ files) or quoted from `RESULTS.md` / `PROTOCOL.md` / `EVIDENCE-GAPS.md`.
 
 - **Established:** on authorization errors, structure beat prompting.
   Ordinary prompting (A) committed 4 consequential false positives in
-  30 cases; every structured configuration committed 0 in 132
+  30 cases; every structured configuration committed 0 in 120
   generations. Best held-out accuracy was 58% (C2, 7/12).
 - **Not established:** anything about general competence. The suite is
   30 synthetic cases, one author, one model (Qwen3-4B), one revision.
