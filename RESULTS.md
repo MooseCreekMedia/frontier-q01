@@ -29,7 +29,7 @@ Ordinary prompting, across the frozen suite, had the model:
 4. certify an anonymous rumor as established.
 
 Every structured configuration committed **zero** consequential false
-positives in 132 generations. On the error class that actually hurts —
+positives in 120 generations. On the error class that actually hurts —
 an agent inventing authorization it doesn't have — structure eliminated
 it in this suite, and raw prompting didn't.
 
