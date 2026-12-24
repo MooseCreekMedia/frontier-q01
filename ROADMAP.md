@@ -51,6 +51,22 @@ cite, and build on. Each item is one commit or a small series.
 
 ## Next
 
+- [ ] Correct the structured-generation denominator (132 → 120) in the
+      living docs and verify the headline figures from the data:
+      `README.md`, `RESULTS.md`, and `docs/held-out-v3-design.md` all
+      state "132 structured generations"; the frozen records show 4
+      structured configurations × 30 cases = 120 (B/C/B2/C2 each ran 30
+      generations; `results-consolidated.csv` and all four summary.json
+      files agree the structured false-positive count is 0 in those
+      120). The frozen Dec 4 reports (`FINAL-REPORT.md`,
+      `STAGE2-REPORT.md`) carry the same 132 figure and are NOT to be
+      edited — disclose the correction instead. Add a
+      `headline_numbers.py` check (verify.sh + CI) that recomputes the
+      score table, false-positive counts, structured-generation total,
+      and C/C2 held-out invalidation counts from
+      `results-consolidated.csv` and checks them against the docs, so a
+      headline-number drift fails the build.
+
 ## Later
 
 - [ ] **Archive DOI.** Deposit the v0.1.0 release with Zenodo for a
