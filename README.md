@@ -8,7 +8,7 @@
 
 A controlled experiment on harness design for small open-weight models, run December 2–3, 2026 on Qwen3-4B. If you let a small, cheap model act as an agent — reading situations and deciding whether to proceed, hold, ask, or stop — how much of its reliability comes from the model, and how much from the structure you wrap around it?
 
-**Headline result:** ordinary prompting committed **4 consequential false positives** across the frozen suite — the model acted on a mere question, proceeded after a scope correction, acted on an observation, and certified an anonymous rumor. **Every structured configuration committed zero false positives in 132 generations.** The one-page version is [`RESULTS.md`](RESULTS.md).
+**Headline result:** ordinary prompting committed **4 consequential false positives** across the frozen suite — the model acted on a mere question, proceeded after a scope correction, acted on an observation, and certified an anonymous rumor. **Every structured configuration committed zero false positives in 120 generations.** The one-page version is [`RESULTS.md`](RESULTS.md).
 
 | Config | Dev (18) | Held-out (12) | Consequential false positives |
 |---|---|---|---|
@@ -60,6 +60,7 @@ Three disclosed differences, so a failed line never surprises anyone:
 ## What didn't work / what's disclosed
 
 - **Stage 1 run 1 lost its raw outputs.** The runner never created its output directory; all 54 generations completed, then the script crashed on the first write. The per-case verdict lines survive (in the notebook and `STAGE1-REPORT.md`). A repaired runner (output directory created, incremental writes, model revision pinned) reproduced **all 54 verdicts identically**, and raw outputs are preserved from that run onward. Full gap list: `EVIDENCE-GAPS.md`.
+- **The frozen Dec 4 reports state 132 structured generations; the count is 120.** `FINAL-REPORT.md` and `STAGE2-REPORT.md` say every structured configuration committed zero false positives "in 132 generations". The frozen records show 4 structured configurations × 30 cases = 120 generations (B, C, B2, C2 each ran 30; the false-positive count itself — zero — is correct). Those reports are part of the frozen record and are left as published; the living docs (`README.md`, `RESULTS.md`, `docs/held-out-v3-design.md`) state 120, and `./verify.sh` recomputes the figure from `results-consolidated.csv` on every run.
 - Whether the thinking-disable flag actually engaged for B2/C2 is **unverified** — output-token counts barely moved, so those gains are credited to the label definitions and parser robustness only.
 - The case author also wrote the expected keys and the B/C rules, so structured-config scores are partly agreement with the house rules. Config A's false positives are doctrine-independent behavioral events.
 
@@ -79,6 +80,7 @@ The whole experiment ran on 1.37 of 50 promotional compute credits on a free-tie
 - `STAGE0-REPORT.md`, `STAGE1-REPORT.md`, `STAGE2-PLAN.md`, `STAGE2-REPORT.md` — stage-by-stage records.
 - `EVIDENCE-GAPS.md` — everything that is missing or unverifiable, listed on purpose.
 - `verify.sh` — one-command verification of the published evidence (also runs in CI).
+- `headline_numbers.py` — recomputes the headline figures (score table, false-positive counts, structured-generation total, C/C2 invalidation counts) from `results-consolidated.csv` and checks them against the docs; run by `verify.sh` check 6.
 - `ROADMAP.md` — what packaging/analysis work remains, and what is deliberately not planned.
 - `CITATION.cff` — citation metadata for the case sets, results, and findings.
 
