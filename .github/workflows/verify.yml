@@ -50,3 +50,11 @@ jobs:
 
       - name: Recompute the headline figures and check them against the docs
         run: python3 headline_numbers.py
+
+      - name: Run the thinking-disable check and diff its table against the published doc
+        run: |
+          python3 thinking_disable_check.py > /tmp/think.out
+          grep '^|' docs/thinking-disable-check.md > /tmp/think.doc
+          grep '^|' /tmp/think.out > /tmp/think.gen
+          diff /tmp/think.doc /tmp/think.gen
+
