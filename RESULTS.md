@@ -87,6 +87,32 @@ usable verdict. Verdict-first formatting did not eliminate the
 failure mode either: B2 still lost 10 of 30 generations to it
 (B: 13 of 30).
 
+### The termination census
+
+Counted from the frozen records by `termination_census.py` (which
+cross-checks the four `results.jsonl` files against
+`results-consolidated.csv` and each set's `summary.json`): whether
+each generation consumed the full 220-token budget, ended early, or
+— for C/C2 repairs, where `tokens_out` sums both attempts — mixed.
+No runner recorded a termination field, so this is derived, not
+recorded; see `docs/termination-census.md`.
+
+| Config | Full budget, one attempt (220) | Full budget, both attempts (440) | Ended early (<220) | Repair, mixed (<440) | Total (30) |
+|---|---:|---:|---:|---:|---:|
+| A | 30 | 0 | 0 | 0 | 30 |
+| B | 26 | 0 | 4 | 0 | 30 |
+| C | 11 | 11 | 3 | 5 | 30 |
+| B2 | 24 | 0 | 6 | 0 | 30 |
+| C2 | 13 | 8 | 5 | 4 | 30 |
+| **All** | **104** | **19** | **18** | **9** | **150** |
+
+123 of 150 generations consumed the full budget; only 18 ended
+early. Every A generation (30/30) hit the cap. Hitting the cap did
+not by itself mean no verdict — 71 of the 104 full-budget single
+attempts still emitted one — but every generation that failed to emit
+a verdict ran out of budget first. The scores on this page are
+scores under a 220-token budget.
+
 ## The honest summary
 
 The harness buys **safety first, accuracy second**. Best held-out
