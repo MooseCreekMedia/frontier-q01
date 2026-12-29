@@ -58,3 +58,12 @@ jobs:
           grep '^|' /tmp/think.out > /tmp/think.gen
           diff /tmp/think.doc /tmp/think.gen
 
+      - name: Run the termination census and diff its table against the published docs
+        run: |
+          python3 termination_census.py > /tmp/term.out
+          grep '^|' docs/termination-census.md > /tmp/term.doc
+          grep '^|' /tmp/term.out > /tmp/term.gen
+          diff /tmp/term.doc /tmp/term.gen
+          sed -n '/### The termination census/,/^## The honest summary/p' RESULTS.md | grep '^|' > /tmp/term-results.doc
+          diff /tmp/term-results.doc /tmp/term.gen
+
