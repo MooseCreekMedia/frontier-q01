@@ -67,6 +67,15 @@ cite, and build on. Each item is one commit or a small series.
 
 ## Next
 
+- [ ] Termination census (`termination_census.py`, published in
+      `docs/termination-census.md` and `RESULTS.md`): closes
+      EVIDENCE-GAPS.md GAP 3 at record level — derive, from `tokens_out`
+      and the repair flag in the four `results.jsonl` files, whether
+      each of the 150 generations consumed the full 220-token budget,
+      ended early, or (for C/C2 repairs, where `tokens_out` sums both
+      attempts) mixed. Per-attempt termination for repair records is
+      not recorded and stays open as stated in the doc.
+
 ## Later
 
 - [ ] **Archive DOI.** Deposit the v0.1.0 release with Zenodo for a
