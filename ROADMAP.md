@@ -65,16 +65,17 @@ cite, and build on. Each item is one commit or a small series.
       no trace in the output; B2/C2 read as thinking-enabled runs
       differing by prompt/validator, not as no-think runs.
 
-## Next
+- [x] Termination census (`termination_census.py`, published in
+      `docs/termination-census.md` and `RESULTS.md`, run by verify.sh
+      check 8 and CI): closes EVIDENCE-GAPS.md GAP 3 at record level
+      — 123 of 150 generations consumed the full 220-token budget (104
+      single attempts at 220, 19 repairs at 440); 18 ended early, 9
+      repairs mixed; every A generation (30/30) hit the cap; all 33
+      NO_VERDICT finals consumed the full single-attempt budget. The
+      per-attempt token split for the 9 repair-mixed records is not
+      recorded and is stated as such in the doc.
 
-- [ ] Termination census (`termination_census.py`, published in
-      `docs/termination-census.md` and `RESULTS.md`): closes
-      EVIDENCE-GAPS.md GAP 3 at record level — derive, from `tokens_out`
-      and the repair flag in the four `results.jsonl` files, whether
-      each of the 150 generations consumed the full 220-token budget,
-      ended early, or (for C/C2 repairs, where `tokens_out` sums both
-      attempts) mixed. Per-attempt termination for repair records is
-      not recorded and stays open as stated in the doc.
+## Next
 
 ## Later
 
