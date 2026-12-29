@@ -25,19 +25,25 @@
 #      internal cross-checks (JSONL vs CSV, the runner still passing
 #      the enable_thinking flag for B2/C2), so a script/doc drift
 #      fails the build instead of staying green
+#   8. The termination census runs and reproduces the table
+#      published in docs/termination-census.md and RESULTS.md
+#      (termination_census.py) — running it also executes its
+#      internal cross-checks (JSONL vs CSV vs summary.json, the
+#      tokens_out ranges per class), so a script/doc drift fails
+#      the build instead of staying green
 #
 # The same checks run in CI (.github/workflows/verify.yml).
 set -euo pipefail
 cd "$(dirname "$0")"
 
-echo "== 1/7 publish manifest =="
+echo "== 1/8 publish manifest =="
 sha256sum -c MANIFEST.sha256
 
-echo "== 2/7 results files against the original evidence manifest =="
+echo "== 2/8 results files against the original evidence manifest =="
 grep 'results' EVIDENCE-MANIFEST.sha256 > /tmp/q01-results-manifest.sha256
 sha256sum -c /tmp/q01-results-manifest.sha256
 
-echo "== 3/7 record counts and JSON validity =="
+echo "== 3/8 record counts and JSON validity =="
 python3 - << 'PYEOF'
 import json, pathlib
 total = 0
@@ -52,10 +58,10 @@ assert len(json.loads(pathlib.Path("cases_heldout.json").read_text())) == 12
 print(f"OK: {total} generations, 18 dev + 12 held-out cases, all JSON parses")
 PYEOF
 
-echo "== 4/7 runners compile =="
+echo "== 4/8 runners compile =="
 python3 -m py_compile run_eval.py run_eval_v2.py
 
-echo "== 5/7 analysis scripts reproduce their published tables =="
+echo "== 5/8 analysis scripts reproduce their published tables =="
 python3 score_by_family.py > /tmp/q01-family.out
 grep '^|' docs/family-breakdown.md > /tmp/q01-family.doc
 grep '^|' /tmp/q01-family.out > /tmp/q01-family.gen
@@ -66,14 +72,23 @@ grep '^|' /tmp/q01-census.out > /tmp/q01-census.gen
 diff /tmp/q01-census.doc /tmp/q01-census.gen
 echo "OK: score_by_family.py and truncation_census.py reproduce their published tables"
 
-echo "== 6/7 headline figures recomputed from the frozen records =="
+echo "== 6/8 headline figures recomputed from the frozen records =="
 python3 headline_numbers.py
 
-echo "== 7/7 thinking-disable check reproduces its published table =="
+echo "== 7/8 thinking-disable check reproduces its published table =="
 python3 thinking_disable_check.py > /tmp/q01-think.out
 grep '^|' docs/thinking-disable-check.md > /tmp/q01-think.doc
 grep '^|' /tmp/q01-think.out > /tmp/q01-think.gen
 diff /tmp/q01-think.doc /tmp/q01-think.gen
 echo "OK: thinking_disable_check.py reproduces its published table"
+
+echo "== 8/8 termination census reproduces its published table =="
+python3 termination_census.py > /tmp/q01-term.out
+grep '^|' docs/termination-census.md > /tmp/q01-term.doc
+grep '^|' /tmp/q01-term.out > /tmp/q01-term.gen
+diff /tmp/q01-term.doc /tmp/q01-term.gen
+sed -n '/### The termination census/,/^## The honest summary/p' RESULTS.md | grep '^|' > /tmp/q01-term-results.doc
+diff /tmp/q01-term-results.doc /tmp/q01-term.gen
+echo "OK: termination_census.py reproduces its published table"
 
 echo "All checks passed."
