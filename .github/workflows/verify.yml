@@ -67,3 +67,8 @@ jobs:
           sed -n '/### The termination census/,/^## The honest summary/p' RESULTS.md | grep '^|' > /tmp/term-results.doc
           diff /tmp/term-results.doc /tmp/term.gen
 
+      - name: Regenerate the Stage 0 generation artifact and diff it against the published doc
+        run: |
+          python3 stage0_artifact.py > /tmp/stage0.gen
+          diff docs/stage0-generation.md /tmp/stage0.gen
+
