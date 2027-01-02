@@ -72,3 +72,8 @@ jobs:
           python3 stage0_artifact.py > /tmp/stage0.gen
           diff docs/stage0-generation.md /tmp/stage0.gen
 
+      - name: Regenerate the run-1 verdict-line cross-check and diff it against the published doc
+        run: |
+          python3 run1_crosscheck.py > /tmp/run1.gen
+          diff docs/run1-crosscheck.md /tmp/run1.gen
+
