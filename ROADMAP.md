@@ -88,17 +88,21 @@ cite, and build on. Each item is one commit or a small series.
       the generation-cell latency are not recorded and are stated as
       such, not guessed.
 
-## Next
+- [x] Run-1 verdict-line cross-check (`run1_crosscheck.py`,
+      generated `docs/run1-crosscheck.md`, run by verify.sh
+      check 10 and CI): closes EVIDENCE-GAPS.md GAP 1 at record
+      level — the 54 per-case verdict lines that are the only
+      surviving record of the lost Stage 1 run 1, extracted from
+      the executed notebook, tally to the STAGE1-REPORT.md table
+      exactly (A 6/18 FP2 NV7, B 7/18 FB1 NV6, C 10/18 FB1
+      INVALID4) and match the repair run's
+      `results-consolidated.csv` dev/v1 rows 54/54 on every field,
+      verifying "all 54 verdicts IDENTICAL" at record level; the
+      latency structure matches too (47 single attempts mean
+      15.76 s, 7 C repairs 28.8-31.9 s, D07 B/C the only early
+      ends at 13.5 s). Run 1's token counts stay unclaimed.
 
-- [ ] **Run-1 verdict-line cross-check** (`run1_crosscheck.py`,
-      `docs/run1-crosscheck.md`, verify.sh check 10, CI): closes
-      EVIDENCE-GAPS.md GAP 1 at record level — the 54 per-case verdict
-      lines that are the only surviving record of the lost Stage 1 run
-      1 have never been machine-checked. Extract them from the executed
-      notebook, tally them against the STAGE1-REPORT.md table, and
-      verify each line against `results-consolidated.csv` (dev/v1, the
-      repair run) to check the "all 54 verdicts IDENTICAL" claim from
-      the data. Run 1's token counts are lost and stay unclaimed.
+## Next
 
 ## Later
 
