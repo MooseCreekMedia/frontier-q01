@@ -39,19 +39,28 @@
 #      output against the cell prompt, environment values against
 #      PROTOCOL.md), so a notebook/doc drift fails the build
 #      instead of staying green
+#  10. The run-1 verdict-line cross-check is regenerated from the
+#      executed notebook and diffed against
+#      docs/run1-crosscheck.md (run1_crosscheck.py) — running it
+#      also executes its internal cross-checks (the 54 notebook
+#      lines tallied against STAGE1-REPORT.md, each line matched
+#      against results-consolidated.csv dev/v1, the tallies matched
+#      against results_dev/summary.json, the latency structure),
+#      so a notebook/CSV/doc drift fails the build instead of
+#      staying green
 #
 # The same checks run in CI (.github/workflows/verify.yml).
 set -euo pipefail
 cd "$(dirname "$0")"
 
-echo "== 1/9 publish manifest =="
+echo "== 1/10 publish manifest =="
 sha256sum -c MANIFEST.sha256
 
-echo "== 2/9 results files against the original evidence manifest =="
+echo "== 2/10 results files against the original evidence manifest =="
 grep 'results' EVIDENCE-MANIFEST.sha256 > /tmp/q01-results-manifest.sha256
 sha256sum -c /tmp/q01-results-manifest.sha256
 
-echo "== 3/9 record counts and JSON validity =="
+echo "== 3/10 record counts and JSON validity =="
 python3 - << 'PYEOF'
 import json, pathlib
 total = 0
@@ -66,10 +75,10 @@ assert len(json.loads(pathlib.Path("cases_heldout.json").read_text())) == 12
 print(f"OK: {total} generations, 18 dev + 12 held-out cases, all JSON parses")
 PYEOF
 
-echo "== 4/9 runners compile =="
+echo "== 4/10 runners compile =="
 python3 -m py_compile run_eval.py run_eval_v2.py
 
-echo "== 5/9 analysis scripts reproduce their published tables =="
+echo "== 5/10 analysis scripts reproduce their published tables =="
 python3 score_by_family.py > /tmp/q01-family.out
 grep '^|' docs/family-breakdown.md > /tmp/q01-family.doc
 grep '^|' /tmp/q01-family.out > /tmp/q01-family.gen
@@ -80,17 +89,17 @@ grep '^|' /tmp/q01-census.out > /tmp/q01-census.gen
 diff /tmp/q01-census.doc /tmp/q01-census.gen
 echo "OK: score_by_family.py and truncation_census.py reproduce their published tables"
 
-echo "== 6/9 headline figures recomputed from the frozen records =="
+echo "== 6/10 headline figures recomputed from the frozen records =="
 python3 headline_numbers.py
 
-echo "== 7/9 thinking-disable check reproduces its published table =="
+echo "== 7/10 thinking-disable check reproduces its published table =="
 python3 thinking_disable_check.py > /tmp/q01-think.out
 grep '^|' docs/thinking-disable-check.md > /tmp/q01-think.doc
 grep '^|' /tmp/q01-think.out > /tmp/q01-think.gen
 diff /tmp/q01-think.doc /tmp/q01-think.gen
 echo "OK: thinking_disable_check.py reproduces its published table"
 
-echo "== 8/9 termination census reproduces its published table =="
+echo "== 8/10 termination census reproduces its published table =="
 python3 termination_census.py > /tmp/q01-term.out
 grep '^|' docs/termination-census.md > /tmp/q01-term.doc
 grep '^|' /tmp/q01-term.out > /tmp/q01-term.gen
@@ -99,9 +108,14 @@ sed -n '/### The termination census/,/^## The honest summary/p' RESULTS.md | gre
 diff /tmp/q01-term-results.doc /tmp/q01-term.gen
 echo "OK: termination_census.py reproduces its published table"
 
-echo "== 9/9 Stage 0 generation artifact regenerates from the notebook =="
+echo "== 9/10 Stage 0 generation artifact regenerates from the notebook =="
 python3 stage0_artifact.py > /tmp/q01-stage0.gen
 diff docs/stage0-generation.md /tmp/q01-stage0.gen
 echo "OK: stage0_artifact.py reproduces its published artifact"
+
+echo "== 10/10 run-1 verdict-line cross-check regenerates from the notebook =="
+python3 run1_crosscheck.py > /tmp/q01-run1.gen
+diff docs/run1-crosscheck.md /tmp/q01-run1.gen
+echo "OK: run1_crosscheck.py reproduces its published cross-check"
 
 echo "All checks passed."
