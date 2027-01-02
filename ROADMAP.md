@@ -90,6 +90,16 @@ cite, and build on. Each item is one commit or a small series.
 
 ## Next
 
+- [ ] **Run-1 verdict-line cross-check** (`run1_crosscheck.py`,
+      `docs/run1-crosscheck.md`, verify.sh check 10, CI): closes
+      EVIDENCE-GAPS.md GAP 1 at record level — the 54 per-case verdict
+      lines that are the only surviving record of the lost Stage 1 run
+      1 have never been machine-checked. Extract them from the executed
+      notebook, tally them against the STAGE1-REPORT.md table, and
+      verify each line against `results-consolidated.csv` (dev/v1, the
+      repair run) to check the "all 54 verdicts IDENTICAL" claim from
+      the data. Run 1's token counts are lost and stay unclaimed.
+
 ## Later
 
 - [ ] **Archive DOI.** Deposit the v0.1.0 release with Zenodo for a
